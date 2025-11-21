@@ -11,7 +11,9 @@ using HEHE.Models.Entities;
 namespace HEHE.Controllers
 {
     public class ProductsController : Controller
+        
     {
+        //dbcontext se content lega
         private readonly DatabaseContext _context;
 
         public ProductsController(DatabaseContext context)
@@ -19,7 +21,7 @@ namespace HEHE.Controllers
             _context = context;
         }
 
-        // GET: Products
+        // GET: show all Products
         public async Task<IActionResult> Index()
         {
             return View(await _context.products.ToListAsync());
@@ -33,8 +35,9 @@ namespace HEHE.Controllers
                 return NotFound();
             }
 
+
             var products = await _context.products
-                .FirstOrDefaultAsync(m => m.Id == id);
+                .FindAsync(id);
             if (products == null)
             {
                 return NotFound();
@@ -44,6 +47,7 @@ namespace HEHE.Controllers
         }
 
         // GET: Products/Create
+       
         public IActionResult Create()
         {
             return View();
